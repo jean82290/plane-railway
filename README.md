@@ -1,6 +1,6 @@
 # Plane on Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/plane-1?utm_medium=integration&utm_source=template&utm_campaign=plane)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/plane-1?referralCode=NamAm4&utm_medium=integration&utm_source=template&utm_campaign=plane)
 
 One-click Railway template for [Plane](https://github.com/makeplane/plane) Community Edition, the open-source project management tool (an alternative to Jira, Linear and Asana): work items, cycles, modules, pages, intake and published views.
 
