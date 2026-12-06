@@ -9,6 +9,17 @@ cd /code
 role="${PLANE_ROLE:-api}"
 echo "plane-railway: starting '${role}' (Plane ${PLANE_VERSION:-unknown})"
 
+# Railway buckets expect virtual-hosted URLs (https://<bucket>.<endpoint>/key),
+# but boto3 uses path-style URLs with a custom endpoint, and Plane builds its
+# own S3 clients. boto3 reads the addressing style from its config file, so
+# write one. Older deployments with the Storage (Silo) service (USE_MINIO=1)
+# keep path-style URLs.
+if [ "${USE_MINIO:-0}" != "1" ] && [ -z "${AWS_CONFIG_FILE:-}" ]; then
+  style="${S3_ADDRESSING_STYLE:-virtual}"
+  printf '[default]\ns3 =\n    addressing_style = %s\n' "$style" > /tmp/aws-config
+  export AWS_CONFIG_FILE=/tmp/aws-config
+fi
+
 case "$role" in
   api)
     python manage.py wait_for_db
@@ -20,9 +31,11 @@ case "$role" in
     # Creates the instance administrator from ADMIN_EMAIL / ADMIN_PASSWORD so
     # the first visitor of /god-mode/ cannot claim the instance.
     python /railway/bootstrap.py admin
-    # Creates the uploads bucket as soon as the storage service answers,
-    # without holding up the API if storage is still building.
-    python /railway/bootstrap.py ensure-bucket &
+    # Turns email on when MAIL_API_KEY is set (HTTPS API instead of SMTP).
+    python /railway/bootstrap.py email
+    # Sets CORS on the Railway bucket (or creates the bucket on an older
+    # Storage service) in the background, without holding up the API.
+    python /railway/bootstrap.py storage &
     exec ./bin/docker-entrypoint-api.sh
     ;;
   worker)
