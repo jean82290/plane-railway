@@ -4,7 +4,7 @@
 
 One-click Railway template for [Plane](https://github.com/makeplane/plane) Community Edition, the open-source project management tool (an alternative to Jira, Linear and Asana): work items, cycles, modules, pages, intake and published views.
 
-![Plane running on Railway](assets/screenshot.png)
+![Plane running on Railway](assets/screenshot.jpg)
 
 This repository wraps the **official, unmodified** Plane images (v1.5.1) with what Railway needs to run them. It is a community template and is not affiliated with Plane Software, Inc.
 
